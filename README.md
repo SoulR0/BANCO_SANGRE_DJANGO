@@ -29,8 +29,8 @@ Sistema web desarrollado con Django para la gestión de donaciones de sangre, in
 
 1. Clonar el repositorio:
 ```bash
-git clone https://github.com/TU_USUARIO/banco-sangre.git
-cd banco-sangre
+git clone https://github.com/TU_USUARIO/banco-sangre-django.git
+cd banco-sangre-django
 ```
 
 2. Crear entorno virtual:
@@ -45,36 +45,38 @@ venv\Scripts\activate  # En Windows
 pip install -r requirements.txt
 ```
 
-4. Configurar base de datos:
-- Crear la base de datos en MySQL ejecutando el script SQL proporcionado
-- Editar `banco_sangre/settings.py` con tus credenciales de MySQL:
-```python
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'banco_sangre_maestra_5_6',
-        'USER': 'tu_usuario',
-        'PASSWORD': 'tu_contraseña',
-        'HOST': 'localhost',
-        'PORT': '3306',
-    }
-}
+4. Configurar variables de entorno:
+- Copia el archivo `.env.example` y renómbralo a `.env`
+- Edita `.env` con tus credenciales:
+```env
+DB_NAME=banco_sangre_maestra_5_6
+DB_USER=root
+DB_PASSWORD=tu_contraseña_mysql
+DB_HOST=localhost
+DB_PORT=3306
+SECRET_KEY=tu_secret_key_django
 ```
 
-5. Aplicar migraciones:
+5. Crear la base de datos:
+- Ejecutar el script SQL proporcionado en MySQL Workbench
+
+6. Aplicar migraciones:
 ```bash
 python manage.py migrate --fake-initial
 ```
 
-6. Crear superusuario:
+7. Crear superusuario:
 ```bash
 python manage.py createsuperuser
 ```
 
-7. Ejecutar servidor:
+8. Ejecutar servidor:
 ```bash
 python manage.py runserver
 ```
+
+## ⚠️ Nota de seguridad
+El archivo `.env` contiene información sensible y NO debe ser compartido ni subido a GitHub. Asegúrate de configurarlo localmente después de clonar el proyecto.
 
 ##  Uso
 

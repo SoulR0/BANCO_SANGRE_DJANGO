@@ -35,6 +35,7 @@ Thumbs.db
 # Archivos de configuración sensibles
 *.env
 .env
+.env.local
 secrets.py
 
 # Migraciones (opcional, según tu preferencia)
