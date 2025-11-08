@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Banco de Sangre{% endblock %}
+
+{% block content %}
+<h1>Bienvenido al Banco de Sangre</h1>
+
+<div class="alert alert-info">
+    <strong>¡Tu donación salva vidas!</strong> Cada donación puede ayudar hasta 3 personas. 
+    Gracias por ser parte de esta noble causa.
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <h3>{{ total_donantes }}</h3>
+        <p>Donantes Activos</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_donaciones }}</h3>
+        <p>Donaciones Registradas</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_hospitales }}</h3>
+        <p>Hospitales Afiliados</p>
+    </div>
+</div>
+
+<h2>¿Por qué donar sangre?</h2>
+<p style="font-size: 1.1rem; line-height: 1.8; color: #555;">
+    La donación de sangre es un acto voluntario y solidario que puede salvar vidas. 
+    Cada donación es fundamental para atender emergencias médicas, cirugías, tratamientos 
+    de enfermedades y accidentes. Tu contribución es invaluable.
+</p>
+
+<h2>Requisitos para donar</h2>
+<ul style="font-size: 1.1rem; line-height: 2; color: #555; margin-left: 2rem;">
+    <li>Tener entre 18 y 65 años</li>
+    <li>Pesar más de 50 kg</li>
+    <li>Estar en buen estado de salud</li>
+    <li>No haber donado en los últimos 60 días</li>
+    <li>Presentar documento de identidad</li>
+</ul>
+
+<div style="margin-top: 2rem; text-align: center;">
+    <a href="{% url 'lista_donantes' %}" class="btn">Ver Donantes Registrados</a>
+    <a href="{% url 'inventario' %}" class="btn" style="background: #28a745;">Ver Inventario</a>
+</div>
+{% endblock %}

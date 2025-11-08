@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Solicitudes - Banco de Sangre{% endblock %}
+
+{% block content %}
+<h1>Solicitudes de Sangre</h1>
+
+<p style="margin-bottom: 1.5rem; color: #666;">
+    Total de solicitudes: <strong>{{ solicitudes|length }}</strong>
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Hospital</th>
+            <th>Tipo de Sangre</th>
+            <th>Unidades Requeridas</th>
+            <th>Fecha Solicitud</th>
+            <th>Estado</th>
+            <th>Observaciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in solicitudes %}
+        <tr>
+            <td>{{ item.solicitud.id_solicitud }}</td>
+            <td><strong>{{ item.solicitud.id_hospital.nombre }}</strong></td>
+            <td>{{ item.tipo_sangre_nombre }}</td>
+            <td>{{ item.solicitud.unidades_requeridas }}</td>
+            <td>{{ item.solicitud.fecha_solicitud }}</td>
+            <td>
+                {% if item.estado_nombre == "Pendiente" %}
+                    <span class="badge badge-info">{{ item.estado_nombre }}</span>
+                {% elif item.estado_nombre == "En proceso" %}
+                    <span class="badge badge-warning">{{ item.estado_nombre }}</span>
+                {% elif item.estado_nombre == "Completada" %}
+                    <span class="badge badge-success">{{ item.estado_nombre }}</span>
+                {% elif item.estado_nombre == "Cancelada" %}
+                    <span class="badge badge-danger">{{ item.estado_nombre }}</span>
+                {% else %}
+                    <span class="badge">{{ item.estado_nombre }}</span>
+                {% endif %}
+            </td>
+            <td>{{ item.solicitud.observaciones|default:"Sin observaciones" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" style="text-align: center; color: #999;">No hay solicitudes registradas</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

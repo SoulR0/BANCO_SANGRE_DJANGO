@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ donante.nombre }} - Detalle Donante{% endblock %}
+
+{% block content %}
+<h1>Detalle del Donante</h1>
+
+<div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; margin: 1.5rem 0;">
+    <h2 style="color: #667eea; margin-top: 0;">{{ donante.nombre }}</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
+        <div>
+            <strong>ID:</strong> {{ donante.id_donante }}
+        </div>
+        <div>
+            <strong>Tipo de Sangre:</strong>
+            {% if donante.tipo_sangre_id == 1 %}A-
+            {% elif donante.tipo_sangre_id == 2 %}A+
+            {% elif donante.tipo_sangre_id == 3 %}B-
+            {% elif donante.tipo_sangre_id == 4 %}B+
+            {% elif donante.tipo_sangre_id == 5 %}O-
+            {% elif donante.tipo_sangre_id == 6 %}O+
+            {% elif donante.tipo_sangre_id == 7 %}AB-
+            {% elif donante.tipo_sangre_id == 8 %}AB+
+            {% else %}Desconocido{% endif %}
+        </div>
+        <div>
+            <strong>Sexo:</strong> {{ donante.sexo }}
+        </div>
+        <div>
+            <strong>Fecha de Nacimiento:</strong> {{ donante.fecha_nacimiento|default:"No registrada" }}
+        </div>
+        <div>
+            <strong>Teléfono:</strong> {{ donante.telefono|default:"No registrado" }}
+        </div>
+        <div>
+            <strong>Última Donación:</strong> {{ donante.fecha_ultima_donacion|default:"Nunca ha donado" }}
+        </div>
+    </div>
+    
+    <div style="margin-top: 1.5rem;">
+        {% if puede_donar %}
+            <div class="alert alert-success">
+                <strong>✓ Este donante PUEDE donar sangre</strong> - Han pasado más de 60 días desde su última donación.
+            </div>
+        {% else %}
+            <div class="alert" style="background: #f8d7da; border-color: #dc3545; color: #721c24;">
+                <strong>✗ Este donante NO puede donar aún</strong> - Debe esperar 60 días desde su última donación.
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<h2>Historial de Donaciones</h2>
+
+{% if donaciones %}
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Código Unidad</th>
+            <th>Fecha</th>
+            <th>Volumen (ml)</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for donacion in donaciones %}
+        <tr>
+            <td>{{ donacion.id_donacion }}</td>
+            <td>{{ donacion.codigo_unidad }}</td>
+            <td>{{ donacion.fecha_donacion }}</td>
+            <td>{{ donacion.volumen_ml }}</td>
+            <td>
+                {% if donacion.volumen_ml > 0 %}
+                    <span class="badge badge-success">Disponible</span>
+                {% else %}
+                    <span class="badge badge-warning">Agotada</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p style="text-align: center; color: #999; padding: 2rem;">Este donante aún no ha realizado donaciones.</p>
+{% endif %}
+
+<div style="margin-top: 2rem;">
+    <a href="{% url 'lista_donantes' %}" class="btn">← Volver a la lista</a>
+</div>
+{% endblock %}

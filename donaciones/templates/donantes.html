@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Donantes - Banco de Sangre{% endblock %}
+
+{% block content %}
+<h1>Lista de Donantes Activos</h1>
+
+<p style="margin-bottom: 1.5rem; color: #666;">
+    Total de donantes registrados: <strong>{{ donantes|length }}</strong>
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Tipo de Sangre</th>
+            <th>Sexo</th>
+            <th>Teléfono</th>
+            <th>Última Donación</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in donantes %}
+        <tr>
+            <td>{{ item.donante.id_donante }}</td>
+            <td>{{ item.donante.nombre }}</td>
+            <td>
+                {% if item.donante.tipo_sangre_id == 1 %}A-
+                {% elif item.donante.tipo_sangre_id == 2 %}A+
+                {% elif item.donante.tipo_sangre_id == 3 %}B-
+                {% elif item.donante.tipo_sangre_id == 4 %}B+
+                {% elif item.donante.tipo_sangre_id == 5 %}O-
+                {% elif item.donante.tipo_sangre_id == 6 %}O+
+                {% elif item.donante.tipo_sangre_id == 7 %}AB-
+                {% elif item.donante.tipo_sangre_id == 8 %}AB+
+                {% else %}Desconocido{% endif %}
+            </td>
+            <td>{{ item.donante.sexo }}</td>
+            <td>{{ item.donante.telefono|default:"N/A" }}</td>
+            <td>{{ item.donante.fecha_ultima_donacion|default:"Nunca" }}</td>
+            <td>
+                {% if item.puede_donar %}
+                    <span class="badge badge-success">✓ Puede donar</span>
+                {% else %}
+                    <span class="badge badge-danger">✗ No disponible</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'detalle_donante' item.donante.id_donante %}" class="btn" style="padding: 0.4rem 1rem; font-size: 0.9rem;">Ver Detalle</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8" style="text-align: center; color: #999;">No hay donantes registrados</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

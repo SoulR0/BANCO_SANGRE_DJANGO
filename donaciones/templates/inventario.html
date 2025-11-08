@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Inventario de Sangre{% endblock %}
+
+{% block content %}
+<h1>Inventario de Sangre</h1>
+
+<p style="margin-bottom: 1.5rem; color: #666;">
+    Estado actual del stock de sangre disponible en el banco.
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Tipo de Sangre</th>
+            <th>Bolsas Registradas</th>
+            <th>Volumen Total (ml)</th>
+            <th>Bolsas Disponibles</th>
+            <th>Volumen Disponible (ml)</th>
+            <th>Bolsas Usadas</th>
+            <th>Bolsas Vencidas</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in inventario %}
+        <tr>
+            <td><strong>{{ item.tipo_sangre_nombre }}</strong></td>
+            <td>{{ item.bolsas_registradas|default:"0" }}</td>
+            <td>{{ item.volumen_total_ml|default:"0" }}</td>
+            <td>
+                <span class="badge {% if item.bolsas_disponibles > 5 %}badge-success{% elif item.bolsas_disponibles > 0 %}badge-warning{% else %}badge-danger{% endif %}">
+                    {{ item.bolsas_disponibles|default:"0" }}
+                </span>
+            </td>
+            <td>{{ item.volumen_disponible_ml|default:"0" }}</td>
+            <td>{{ item.bolsas_usadas|default:"0" }}</td>
+            <td>{{ item.bolsas_vencidas|default:"0" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" style="text-align: center; color: #999;">No hay datos de inventario disponibles</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="alert alert-info" style="margin-top: 2rem;">
+    <strong>Nota:</strong> Los datos se actualizan automáticamente desde la base de datos.
+    Las bolsas disponibles son aquellas que pueden ser utilizadas para transfusiones.
+</div>
+{% endblock %}

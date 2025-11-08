@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Hospitales - Banco de Sangre{% endblock %}
+
+{% block content %}
+<h1>Hospitales Afiliados</h1>
+
+<p style="margin-bottom: 1.5rem; color: #666;">
+    Total de hospitales afiliados: <strong>{{ hospitales|length }}</strong>
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Dirección</th>
+            <th>Teléfono</th>
+            <th>Ciudad ID</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for hospital in hospitales %}
+        <tr>
+            <td>{{ hospital.id_hospital }}</td>
+            <td><strong>{{ hospital.nombre }}</strong></td>
+            <td>{{ hospital.direccion|default:"No registrada" }}</td>
+            <td>{{ hospital.telefono|default:"No registrado" }}</td>
+            <td>{{ hospital.ciudad_id|default:"N/A" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" style="text-align: center; color: #999;">No hay hospitales registrados</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
